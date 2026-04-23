@@ -12,15 +12,7 @@ public class ValidarFecha {
         }
 
         int diasMaximos = obtenerDiasDelMes(mes, anio);
-        if (dia < 1 || dia > diasMaximos) {
-            return false;
-        }
-
-        try {
-            LocalDate fechaIntroducida = LocalDate.of(anio, mes, dia);
-            LocalDate hoy = LocalDate.now();
-            
-            if (fechaIntroducida.isAfter(hoy)) {
+        if (dia < 1 || diasAfter(hoy)) {
                 return false;
             }
         } catch (Exception e) {
@@ -35,9 +27,6 @@ public class ValidarFecha {
             case 4: case 6: case 9: case 11:
                 return 30;
             case 2:
-                return esBisiesto(anio) ? 29 : 28;
-            default:
-                return 31;
         }
     }
 
